@@ -5,6 +5,9 @@ DATA_DIR = Path("data")
 DATA_FILE = DATA_DIR / "issues.json"
 
 def load_data():
+    """
+    Load data from the JSON file.
+    """
     if DATA_FILE.exists():
         with open(DATA_FILE, "r") as f:
             content = f.read()
@@ -14,6 +17,9 @@ def load_data():
 
 
 def save_data(data):
+    """ 
+    Save data to the JSON file.
+    """
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     with open(DATA_FILE, "w") as f:
         json.dump(data, f, indent=2)
